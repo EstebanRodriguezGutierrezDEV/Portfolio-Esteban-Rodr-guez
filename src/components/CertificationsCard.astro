@@ -17,6 +17,10 @@ import CursoIA from "../assets/pdf/CursoIA.pdf";
 import CursoGitHub from "../assets/pdf/CursoGitHub.pdf";
 import CursoDocker from "../assets/pdf/CursoDockerDevops.pdf";
 import FormacionIA from "../assets/pdf/FormacionIA.pdf";
+import BackendPdf from "../assets/pdf/Backend.pdf";
+import PythonPildorasPdf from "../assets/pdf/Certificado Esteban Rodríguez.pdf";
+import MouredevLogo from "../assets/images/mouredev.png";
+import PildorasLogo from "../assets/images/pildoras-informaticas.png";
 ---
 
 <div
@@ -713,7 +717,7 @@ import FormacionIA from "../assets/pdf/FormacionIA.pdf";
       </a>
     </div>
 
-    <!-- Página 5: GitHub -->
+    <!-- Página 5: GitHub, Docker, Fundamentos de IA, Backend -->
     <div
       class="flex-none w-full snap-start grid grid-cols-1 sm:grid-cols-2 gap-4 pr-1"
     >
@@ -829,6 +833,40 @@ import FormacionIA from "../assets/pdf/FormacionIA.pdf";
           >
         </div>
       </a>
+      <a
+        href={BackendPdf}
+        target="_blank"
+        rel="noopener noreferrer"
+        title="Backend con Python y FastAPI — MoureDev"
+        class="flex items-center gap-4 p-4 rounded-3xl bg-white/50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700 transition-all duration-300 hover:bg-white dark:hover:bg-slate-800 hover:scale-[1.005] hover:shadow-md group/item overflow-hidden"
+      >
+        <div class="flex-shrink-0 p-2 rounded-xl bg-blue-50 dark:bg-blue-900/20 group-hover/item:scale-105 transition-transform">
+          <img src={MouredevLogo.src} alt="Logo de MoureDev" width="36" height="36" class="w-9 h-9 object-contain rounded-lg" loading="lazy" />
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="font-bold text-slate-800 dark:text-slate-200 text-sm truncate" data-i18n="certifications.backend.title">Backend con Python y FastAPI</span>
+          <span class="text-xs text-slate-500 dark:text-slate-400 truncate">MoureDev</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- Página 6: Python de Píldoras Informáticas -->
+    <div class="flex-none w-full snap-start grid grid-cols-1 sm:grid-cols-2 gap-4 pr-1 content-start">
+      <a
+        href={PythonPildorasPdf}
+        target="_blank"
+        rel="noopener noreferrer"
+        title="Python 3.14 · 250 horas — Píldoras Informáticas"
+        class="flex items-center gap-4 p-4 rounded-3xl bg-white/50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700 transition-all duration-300 hover:bg-white dark:hover:bg-slate-800 hover:scale-[1.005] hover:shadow-md group/item overflow-hidden"
+      >
+        <div class="flex-shrink-0 p-2 rounded-xl bg-blue-50 dark:bg-blue-900/20 group-hover/item:scale-105 transition-transform">
+          <img src={PildorasLogo.src} alt="Logo de Píldoras Informáticas" width="36" height="36" class="w-9 h-9 object-contain" loading="lazy" />
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="font-bold text-slate-800 dark:text-slate-200 text-sm truncate" data-i18n="certifications.pildoras.title">Python 3.14 · 250 horas</span>
+          <span class="text-xs text-slate-500 dark:text-slate-400 truncate">Píldoras Informáticas</span>
+        </div>
+      </a>
     </div>
   </div>
 
@@ -857,26 +895,12 @@ import FormacionIA from "../assets/pdf/FormacionIA.pdf";
 
     <!-- Dots -->
     <div id="carousel-dots" class="flex items-center gap-2">
-      <div
-        class="h-1.5 w-6 rounded-full bg-blue-600 transition-all duration-300"
-      >
-      </div>
-      <div
-        class="h-1.5 w-1.5 rounded-full bg-slate-300 dark:bg-slate-700 transition-all duration-300"
-      >
-      </div>
-      <div
-        class="h-1.5 w-1.5 rounded-full bg-slate-300 dark:bg-slate-700 transition-all duration-300"
-      >
-      </div>
-      <div
-        class="h-1.5 w-1.5 rounded-full bg-slate-300 dark:bg-slate-700 transition-all duration-300"
-      >
-      </div>
-      <div
-        class="h-1.5 w-1.5 rounded-full bg-slate-300 dark:bg-slate-700 transition-all duration-300"
-      >
-      </div>
+      {Array.from({ length: 6 }, (_, index) => (
+        <div class:list={[
+          "h-1.5 rounded-full transition-all duration-300",
+          index === 0 ? "w-6 bg-blue-600" : "w-1.5 bg-slate-300 dark:bg-slate-700",
+        ]}></div>
+      ))}
     </div>
 
     <!-- Flecha derecha -->
