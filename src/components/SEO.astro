@@ -9,7 +9,7 @@ interface Props {
 const {
     title,
     description,
-    image = "/assets/icono.png",
+    image = "/icono-er.png",
     url = "https://estebanrodriguez.dev",
 } = Astro.props;
 
@@ -38,7 +38,12 @@ const jsonLD = {
 
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width" />
-<link rel="icon" type="image/png" href="/icono.png" />
+<link rel="icon" href="/favicon.ico?v=er-1" sizes="any" />
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-er-16.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-er-32.png" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=er-1" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=er-1" />
+<meta name="theme-color" content="#0f172a" />
 <meta name="generator" content={Astro.generator} />
 
 <title data-i18n="metadata.title">{title}</title>
