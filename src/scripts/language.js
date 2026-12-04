@@ -1,5 +1,6 @@
 export const translations = {
     es: {
+        "metadata.imageAlt": "Icono ER de Esteban Rodríguez",
         "certifications.sections.featured": "Destacadas",
         "certifications.sections.featured.description": "Mi titulación y la formación con mayor aplicación al desarrollo Full Stack.",
         "certifications.sections.data": "Datos y seguridad",
@@ -154,6 +155,7 @@ export const translations = {
         "experience.job3.description": "Desarrollo de aplicaciones internas corporativas en una multinacional líder en tecnología industrial, utilizando C# y ASP.NET Core (.NET 8) bajo arquitectura por capas (Controller–Service–Repository) con SQL Server y Entity Framework. Implementé un sistema de reportes de revisión de instalaciones integrado de forma bidireccional con un calendario de eventos, y reforcé la seguridad de la aplicación auditando y blindando múltiples endpoints frente a accesos no autorizados. Además, desarrollé desde cero un chatbot de IA generativa Text-to-SQL 100% local con Ollama, configurando yo mismo el servidor Ubuntu y garantizando que los datos nunca salen de la red interna, junto a un panel de aprendizaje con visión por computador para analizar diagramas y búsqueda semántica mediante embeddings vectoriales.",
     },
     en: {
+        "metadata.imageAlt": "Esteban Rodríguez's ER icon",
         "certifications.sections.featured": "Highlights",
         "certifications.sections.featured.description": "My qualification and the training most applicable to Full Stack development.",
         "certifications.sections.data": "Data & security",
