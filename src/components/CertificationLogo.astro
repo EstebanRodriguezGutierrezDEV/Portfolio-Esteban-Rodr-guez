@@ -1,0 +1,42 @@
+---
+import MouredevLogo from "../assets/images/mouredev.png";
+import PildorasLogo from "../assets/images/pildoras-informaticas.png";
+
+interface Props {
+  type: string;
+}
+const { type } = Astro.props;
+const logos: Record<string, { src: string; alt: string; key?: string }> = {
+  mouredev: { src: MouredevLogo.src, alt: "Logo de MoureDev", key: "certifications.mouredev.logo" },
+  pildoras: { src: PildorasLogo.src, alt: "Logo de Píldoras Informáticas", key: "certifications.pildoras.logo" },
+  school: { src: "https://thebigschool.com/wp-content/uploads/2024/05/BigSchool-Logo.svg", alt: "BIG school" },
+  ces: { src: "https://cesjuanpablosegundo.es/wp-content/uploads/2024/03/FAVICON.png", alt: "CES Juan Pablo II" },
+};
+const logo = logos[type];
+---
+
+<div class="flex-shrink-0 flex items-center justify-center w-14 h-14 p-2 rounded-xl bg-blue-50 dark:bg-blue-900/20 group-hover/item:scale-105 transition-transform" aria-hidden="true">
+  {logo ? (
+    <img src={logo.src} alt={logo.alt} data-i18n-alt={logo.key} width="48" height="40" class="w-full h-10 rounded-lg object-contain" loading="lazy" />
+  ) : type === 'midudev' ? (
+    <svg viewBox="0 0 228 198" class="h-9 w-auto" fill="none">
+      <path fill="#199afc" d="M73.2 126.4c-15 15-15 39.3 0 54.3L19 126.4C4 111.5 4 87.2 19 72.2L73.2 18c15-15 39.2-15 54.2 0s15 39.2 0 54.2z" />
+      <path fill="#1d5682" d="m73.2 126.4 27.1-27.1 27.1 27.1c15 15 15 39.3 0 54.3-15 14.9-39.2 14.9-54.2 0-15-15-15-39.3 0-54.3z" />
+      <path fill="#199afc" d="M185.5 84.3c8.3-8.2 8.3-21.7 0-29.9l30 29.9c8.2 8.3 8.2 21.7 0 30l-30 30c-8.3 8.3-21.7 8.3-30 0s-8.3-21.7 0-30z" />
+      <path fill="#1d5682" d="m185.5 84.3-15 15-15-15c-8.3-8.2-8.3-21.7 0-29.9 8.3-8.3 21.7-8.3 30 0 8.3 8.2 8.3 21.7 0 29.9z" />
+    </svg>
+  ) : type === 'bigdata' ? (
+    <svg viewBox="0 0 24 24" class="w-9 h-9 text-indigo-600 dark:text-indigo-400" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="12" cy="5" rx="9" ry="3" />
+      <path d="M3 5v4c0 1.657 4.03 3 9 3s9-1.343 9-3V5M3 9v4c0 1.657 4.03 3 9 3s9-1.343 9-3V9M3 13v4c0 1.657 4.03 3 9 3s9-1.343 9-3v-4" />
+    </svg>
+  ) : type === 'security' ? (
+    <svg viewBox="0 0 24 24" class="w-9 h-9 text-slate-600 dark:text-slate-300" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM9 12l2 2 4-4" />
+    </svg>
+  ) : (
+    <svg viewBox="0 0 24 24" class="w-9 h-9 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m3 9 9-5 9 5-9 5-9-5ZM6 11v6l6 3 6-3v-6M21 9v7" />
+    </svg>
+  )}
+</div>
