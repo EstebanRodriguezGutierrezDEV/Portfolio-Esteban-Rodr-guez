@@ -7,6 +7,14 @@ import PasscraftPreview from "../assets/images/pass.png";
 import VerdeAhorroPreview from "../assets/images/verdeahorro.png";
 import BlockLogo from "../assets/images/block-logo.png";
 import BlockPreview from "../assets/images/block-preview.png";
+
+const projectApps = [
+    { id: "mymenu", name: "MyMenu", image: AppLogo.src, color: "bg-white" },
+    { id: "pokedex", name: "Pokédex", color: "bg-gradient-to-br from-red-500 to-orange-500" },
+    { id: "passcraft", name: "PASSCRAFT", color: "bg-gradient-to-br from-violet-500 to-purple-600" },
+    { id: "verdeahorro", name: "VerdeAhorro", color: "bg-gradient-to-br from-green-400 to-emerald-600" },
+    { id: "block", name: "BLOCK", image: BlockLogo.src, color: "bg-violet-600" },
+];
 ---
 
 <link
@@ -41,7 +49,7 @@ import BlockPreview from "../assets/images/block-preview.png";
         >
             <h1
                 class="text-9xl font-black text-black dark:text-white tracking-tighter uppercase leading-none"
-            >
+             data-i18n="projects.title">
                 Proyectos
             </h1>
             <h2
@@ -61,7 +69,7 @@ import BlockPreview from "../assets/images/block-preview.png";
             <div class="flex items-center gap-4">
                 <img
                     src={UserPhoto.src}
-                    alt="User"
+                    alt="User" data-i18n-alt="profile.photo"
                     class="w-4 h-4 rounded-full object-cover shadow-sm"
                 />
                 <span class="font-bold" data-i18n="projects.topbar.title"
@@ -94,7 +102,7 @@ import BlockPreview from "../assets/images/block-preview.png";
                         stroke-linejoin="round"></path></svg
                 >
                 <!-- Day/Time -->
-                <span id="mac-clock">Fri 5 Dec 14:30</span>
+                <span id="mac-clock">--:--</span>
             </div>
         </div>
 
@@ -115,7 +123,7 @@ import BlockPreview from "../assets/images/block-preview.png";
                     // Note: toLocaleString might vary by locale, manually building for specific format if needed,
                     // but standard 'en-GB' or similar often gives close to "Fri 5 Dec, 14:30"
                     const timeString = now
-                        .toLocaleString("en-GB", options)
+                        .toLocaleString(document.documentElement.lang === "es" ? "es-ES" : "en-GB", options)
                         .replace(",", "");
                     clockElement.textContent = timeString;
                 }
@@ -123,12 +131,14 @@ import BlockPreview from "../assets/images/block-preview.png";
 
             // Update immediately and then every minute
             updateClock();
+            document.addEventListener("portfolio:language-change", updateClock);
             setInterval(updateClock, 1000);
         </script>
 
         <!-- Floating Finder Window -->
         <div
             id="finder-window"
+            style="container-type: inline-size;"
             class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[55%] w-[90%] sm:w-[80%] h-[65%] bg-slate-50 dark:bg-[#1e1e1e] rounded-xl overflow-hidden shadow-2xl border border-white/20 dark:border-black ring-1 ring-black/10 flex flex-col transition-all duration-300 ease-in-out scale-90 opacity-0 pointer-events-none"
         >
             <!-- Title Bar -->
@@ -140,7 +150,7 @@ import BlockPreview from "../assets/images/block-preview.png";
                 <!-- Traffic Lights -->
                 <div class="flex gap-2 w-16 group/lights">
                     <div
-                        id="btn-close"
+                        id="btn-close" title="Cerrar ventana" data-i18n-title="projects.close" aria-label="Cerrar ventana" data-i18n-aria-label="projects.close"
                         class="w-3 h-3 rounded-full bg-[#FF5F56] border border-[#E0443E] shadow-sm flex items-center justify-center cursor-pointer hover:bg-[#FF5F56]/80 text-[#4e0002] opacity-100"
                         onclick="closeWindow()"
                     >
@@ -157,7 +167,7 @@ import BlockPreview from "../assets/images/block-preview.png";
                         >
                     </div>
                     <div
-                        id="btn-minimize"
+                        id="btn-minimize" title="Minimizar ventana" data-i18n-title="projects.minimize" aria-label="Minimizar ventana" data-i18n-aria-label="projects.minimize"
                         class="w-3 h-3 rounded-full bg-[#FFBD2E] border border-[#DEA123] shadow-sm flex items-center justify-center cursor-pointer hover:bg-[#FFBD2E]/80 text-[#5a3e00]"
                         onclick="minimizeWindow()"
                     >
@@ -174,7 +184,7 @@ import BlockPreview from "../assets/images/block-preview.png";
                         >
                     </div>
                     <div
-                        id="btn-maximize"
+                        id="btn-maximize" title="Maximizar o restaurar ventana" data-i18n-title="projects.maximize" aria-label="Maximizar o restaurar ventana" data-i18n-aria-label="projects.maximize"
                         class="w-3 h-3 rounded-full bg-[#27C93F] border border-[#1AAB29] shadow-sm flex items-center justify-center cursor-pointer hover:bg-[#27C93F]/80 text-[#004206]"
                         onclick="toggleMaximize()"
                     >
@@ -219,7 +229,16 @@ import BlockPreview from "../assets/images/block-preview.png";
                     Projects — Esteban
                 </div>
 
-                <div class="w-16"></div>
+                <div class="w-16 flex justify-end">
+                    <button type="button" onclick="showView('desktop')" title="Ver aplicaciones" data-i18n-title="projects.apps.home" aria-label="Ver aplicaciones" data-i18n-aria-label="projects.apps.home" class="p-1.5 rounded-md text-slate-500 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-blue-500">
+                        <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                            <rect x="3" y="3" width="7" height="7" rx="1" />
+                            <rect x="14" y="3" width="7" height="7" rx="1" />
+                            <rect x="3" y="14" width="7" height="7" rx="1" />
+                            <rect x="14" y="14" width="7" height="7" rx="1" />
+                        </svg>
+                    </button>
+                </div>
                 <!-- Spacer -->
             </div>
 
@@ -227,7 +246,7 @@ import BlockPreview from "../assets/images/block-preview.png";
             <div class="flex flex-1 overflow-hidden">
                 <!-- Sidebar -->
                 <div
-                    class="w-36 bg-[#f3f3f3]/50 dark:bg-[#2A2A2A]/50 backdrop-blur-xl border-r border-slate-200 dark:border-black flex flex-col py-3 gap-1 shrink-0 p-2"
+                    class="finder-sidebar w-36 bg-[#f3f3f3]/50 dark:bg-[#2A2A2A]/50 backdrop-blur-xl border-r border-slate-200 dark:border-black flex flex-col py-3 gap-1 shrink-0 p-2"
                 >
                     <div
                         class="px-2 text-[10px] font-bold mb-2 uppercase tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-slate-500 to-slate-400 dark:from-slate-400 dark:to-slate-500"
@@ -272,8 +291,7 @@ import BlockPreview from "../assets/images/block-preview.png";
                         >
                         <span
                             class="ml-auto text-[9px] font-bold text-white bg-gradient-to-r from-green-500 to-emerald-600 px-1.5 py-0.5 rounded-full shadow-sm"
-                            >NEW</span
-                        >
+                             data-i18n="projects.new">NEW</span>
                     </div>
                     <div
                         id="sidebar-pokedex"
@@ -314,8 +332,7 @@ import BlockPreview from "../assets/images/block-preview.png";
                         >
                         <span
                             class="ml-auto text-[9px] font-bold text-white bg-gradient-to-r from-red-500 to-orange-500 px-1.5 py-0.5 rounded-full shadow-sm"
-                            >NEW</span
-                        >
+                             data-i18n="projects.new">NEW</span>
                     </div>
                     <div
                         id="sidebar-passcraft"
@@ -340,8 +357,7 @@ import BlockPreview from "../assets/images/block-preview.png";
                         >
                         <span
                             class="ml-auto text-[9px] font-bold text-white bg-gradient-to-r from-violet-500 to-purple-600 px-1.5 py-0.5 rounded-full shadow-sm"
-                            >NEW</span
-                        >
+                             data-i18n="projects.new">NEW</span>
                     </div>
                     <div
                         id="sidebar-verdeahorro"
@@ -359,8 +375,7 @@ import BlockPreview from "../assets/images/block-preview.png";
                         >
                         <span
                             class="ml-auto text-[9px] font-bold text-white bg-gradient-to-r from-green-500 to-emerald-600 px-1.5 py-0.5 rounded-full shadow-sm"
-                            >NEW</span
-                        >
+                             data-i18n="projects.new">NEW</span>
                     </div>
                     <button
                         id="sidebar-block"
@@ -370,133 +385,47 @@ import BlockPreview from "../assets/images/block-preview.png";
                     >
                         <img src={BlockLogo.src} alt="" width="16" height="16" class="w-4 h-4 rounded-md" />
                         <span class="font-medium">BLOCK</span>
-                        <span class="ml-auto text-[9px] font-bold text-white bg-violet-600 px-1.5 py-0.5 rounded-full">NEW</span>
+                        <span class="ml-auto text-[9px] font-bold text-white bg-violet-600 px-1.5 py-0.5 rounded-full" data-i18n="projects.new">NEW</span>
                     </button>
                 </div>
 
                 <!-- Main Area -->
                 <div
-                    class="flex-1 bg-white dark:bg-[#1e1e1e] flex flex-col items-center justify-center relative overflow-hidden"
+                    class="flex-1 min-w-0 bg-white dark:bg-[#1e1e1e] flex flex-col items-center justify-center relative overflow-hidden"
                 >
-                    <div
-                        class="w-full h-full relative p-4 overflow-hidden"
-                        id="desktop-view"
-                    >
-                        <!-- App Shortcut -->
-                        <div
-                            class="absolute top-4 left-4 flex flex-col items-center gap-2 cursor-pointer group/app p-2 rounded-xl hover:bg-blue-50 dark:hover:bg-white/5 transition-colors w-24"
-                            onclick="showView('mymenu')"
-                        >
-                            <div
-                                class="w-14 h-14 rounded-2xl overflow-hidden shadow-md group-hover/app:shadow-lg transition-all duration-300 group-hover/app:-translate-y-1 pointer-events-none"
-                            >
-                                <img
-                                    src={AppLogo.src}
-                                    alt="MyMenu"
-                                    class="w-full h-full object-cover"
-                                />
+                    <div class="project-desktop w-full h-full relative overflow-y-auto" id="desktop-view">
+                        <div class="project-apps-scroll">
+                            <div class="project-apps" data-project-apps role="group" aria-label="Aplicaciones de proyectos" data-i18n-aria-label="projects.apps.label">
+                                {projectApps.map((app) => (
+                                    <button type="button" class="project-app group/app rounded-xl hover:bg-blue-50 dark:hover:bg-white/5 text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400" data-app-id={app.id} title={app.name}>
+                                        <span class:list={['project-app-icon pointer-events-none shadow-md group-hover/app:shadow-lg', app.color]} aria-hidden="true">
+                                            {app.image ? (
+                                                <img src={app.image} alt="" draggable="false" class="w-full h-full object-cover" />
+                                            ) : app.id === 'pokedex' ? (
+                                                <svg viewBox="0 0 100 100">
+                                                    <circle cx="50" cy="50" r="46" fill="white" stroke="#1e293b" stroke-width="4" />
+                                                    <path d="M4 50a46 46 0 0 1 92 0Z" fill="#EF4444" />
+                                                    <path d="M4 50h92" stroke="#1e293b" stroke-width="8" />
+                                                    <circle cx="50" cy="50" r="16" fill="white" stroke="#1e293b" stroke-width="4" />
+                                                    <circle cx="50" cy="50" r="8" fill="#1e293b" />
+                                                </svg>
+                                            ) : app.id === 'passcraft' ? (
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+                                                    <rect x="3" y="3" width="7" height="7" rx="1" />
+                                                    <rect x="14" y="3" width="7" height="7" rx="1" />
+                                                    <rect x="3" y="14" width="7" height="7" rx="1" />
+                                                    <path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 18h3v3h-3z" />
+                                                </svg>
+                                            ) : (
+                                                <span class="project-app-currency text-white font-bold">$</span>
+                                            )}
+                                        </span>
+                                        <span class="project-app-name pointer-events-none font-medium">{app.name}</span>
+                                    </button>
+                                ))}
                             </div>
-                            <span
-                                class="text-xs font-medium text-slate-600 dark:text-slate-300 group-hover/app:text-blue-600 dark:group-hover/app:text-blue-400 text-center leading-tight select-none"
-                                >MyMenu</span
-                            >
                         </div>
-                        <!-- Pokédex Shortcut -->
-                        <div
-                            class="absolute top-28 left-4 flex flex-col items-center gap-2 cursor-pointer group/app p-2 rounded-xl hover:bg-red-50 dark:hover:bg-white/5 transition-colors w-24"
-                            onclick="showView('pokedex')"
-                        >
-                            <div
-                                class="w-14 h-14 rounded-2xl overflow-hidden shadow-md group-hover/app:shadow-lg transition-all duration-300 group-hover/app:-translate-y-1 pointer-events-none bg-gradient-to-br from-red-500 to-orange-500 flex items-center justify-center"
-                            >
-                                <svg viewBox="0 0 100 100" class="w-10 h-10">
-                                    <circle
-                                        cx="50"
-                                        cy="50"
-                                        r="48"
-                                        fill="white"
-                                        stroke="#1e293b"
-                                        stroke-width="3"></circle>
-                                    <circle
-                                        cx="50"
-                                        cy="50"
-                                        r="48"
-                                        fill="#EF4444"></circle>
-                                    <rect
-                                        x="2"
-                                        y="46"
-                                        width="96"
-                                        height="8"
-                                        fill="#1e293b"></rect>
-                                    <rect
-                                        x="2"
-                                        y="50"
-                                        width="96"
-                                        height="48"
-                                        rx="0"
-                                        fill="white"></rect>
-                                    <circle
-                                        cx="50"
-                                        cy="50"
-                                        r="16"
-                                        fill="white"
-                                        stroke="#1e293b"
-                                        stroke-width="4"></circle>
-                                    <circle cx="50" cy="50" r="8" fill="#1e293b"
-                                    ></circle>
-                                </svg>
-                            </div>
-                            <span
-                                class="text-xs font-medium text-slate-600 dark:text-slate-300 group-hover/app:text-red-600 dark:group-hover/app:text-red-400 text-center leading-tight select-none"
-                                >Pokédex</span
-                            >
-                        </div>
-                        <!-- PASSCRAFT Shortcut -->
-                        <div
-                            class="absolute top-28 left-32 flex flex-col items-center gap-2 cursor-pointer group/app p-2 rounded-xl hover:bg-violet-50 dark:hover:bg-white/5 transition-colors w-24"
-                            onclick="showView('passcraft')"
-                        >
-                            <div
-                                class="w-14 h-14 rounded-2xl overflow-hidden shadow-md group-hover/app:shadow-lg transition-all duration-300 group-hover/app:-translate-y-1 pointer-events-none bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center"
-                            >
-                                <svg viewBox="0 0 24 24" class="w-8 h-8" fill="none" stroke="white" stroke-width="1.5">
-                                    <rect x="3" y="3" width="7" height="7" rx="1"></rect>
-                                    <rect x="14" y="3" width="7" height="7" rx="1"></rect>
-                                    <rect x="3" y="14" width="7" height="7" rx="1"></rect>
-                                    <rect x="14" y="14" width="3" height="3"></rect>
-                                    <rect x="18" y="18" width="3" height="3"></rect>
-                                    <rect x="14" y="18" width="3" height="3"></rect>
-                                </svg>
-                            </div>
-                            <span
-                                class="text-xs font-medium text-slate-600 dark:text-slate-300 group-hover/app:text-violet-600 dark:group-hover/app:text-violet-400 text-center leading-tight select-none"
-                                >PASSCRAFT</span
-                            >
-                        </div>
-                        <!-- VerdeAhorro Shortcut -->
-                        <div
-                            class="absolute top-28 left-60 flex flex-col items-center gap-2 cursor-pointer group/app p-2 rounded-xl hover:bg-green-50 dark:hover:bg-white/5 transition-colors w-24"
-                            onclick="showView('verdeahorro')"
-                        >
-                            <div
-                                class="w-14 h-14 rounded-2xl overflow-hidden shadow-md group-hover/app:shadow-lg transition-all duration-300 group-hover/app:-translate-y-1 pointer-events-none bg-gradient-to-br from-green-400 to-emerald-600 flex items-center justify-center"
-                            >
-                                <span class="text-white font-bold text-3xl">$</span>
-                            </div>
-                            <span
-                                class="text-xs font-medium text-slate-600 dark:text-slate-300 group-hover/app:text-green-600 dark:group-hover/app:text-green-400 text-center leading-tight select-none"
-                                >VerdeAhorro</span
-                            >
-                        </div>
-                        <!-- BLOCK Shortcut -->
-                        <button
-                            type="button"
-                            class="absolute top-52 left-4 flex flex-col items-center gap-2 cursor-pointer group/app p-2 rounded-xl hover:bg-violet-50 dark:hover:bg-white/5 transition-colors w-24"
-                            onclick="showView('block')"
-                        >
-                            <img src={BlockLogo.src} alt="" width="56" height="56" class="w-14 h-14 rounded-2xl shadow-md group-hover/app:-translate-y-1 transition-transform" />
-                            <span class="text-xs font-medium text-slate-600 dark:text-slate-300">BLOCK</span>
-                        </button>
+                        <span id="project-apps-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span>
                     </div>
 
                     <!-- MyMenu View -->
@@ -525,7 +454,7 @@ import BlockPreview from "../assets/images/block-preview.png";
                                 <p
                                     class="font-medium text-slate-700 dark:text-slate-200"
                                     style="font-size: clamp(0.875rem, 4cqi, 1.25rem);"
-                                >
+                                 data-i18n="projects.mymenu.subtitle">
                                     Cocina Saludable, Vida Feliz
                                 </p>
                             </div>
@@ -534,7 +463,7 @@ import BlockPreview from "../assets/images/block-preview.png";
                             <div class="w-full flex justify-center shrink">
                                 <img
                                     src={MyMenuPreview.src}
-                                    alt="MyMenu Preview"
+                                    alt="MyMenu Preview" data-i18n-alt="projects.mymenu.preview"
                                     class="w-auto h-auto max-w-full max-h-[40vh] object-contain rounded-2xl shadow-2xl shadow-green-900/20 border border-slate-200 dark:border-white/10 transform hover:scale-[1.02] transition-transform duration-500"
                                 />
                             </div>
@@ -546,7 +475,7 @@ import BlockPreview from "../assets/images/block-preview.png";
                                 <p
                                     class="text-slate-600 dark:text-slate-300 leading-relaxed hidden sm:block"
                                     style="font-size: clamp(0.8rem, 3.5cqi, 1.125rem);"
-                                >
+                                 data-i18n="projects.mymenu.description">
                                     Es una aplicación web que consiste en
                                     hacerte una lista de la compra, automática
                                     según las recetas que tenemos en la web y a
@@ -558,8 +487,7 @@ import BlockPreview from "../assets/images/block-preview.png";
                                 >
                                     <span
                                         class="text-xs font-bold text-transparent bg-clip-text bg-gradient-to-r from-slate-600 to-slate-400 dark:from-slate-200 dark:to-slate-400 uppercase tracking-widest"
-                                        >Herramientas utilizadas</span
-                                    >
+                                         data-i18n="projects.tools">Herramientas utilizadas</span>
                                     <div
                                         class="flex items-center justify-center gap-3 flex-wrap"
                                     >
@@ -622,7 +550,7 @@ import BlockPreview from "../assets/images/block-preview.png";
                                                 d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
                                             ></path>
                                         </svg>
-                                        <span>Ver Repositorio</span>
+                                        <span data-i18n="projects.repository">Ver Repositorio</span>
                                     </a>
                                 </div>
                             </div>
@@ -650,13 +578,13 @@ import BlockPreview from "../assets/images/block-preview.png";
                                 <h3
                                     class="font-black text-transparent bg-clip-text bg-gradient-to-r from-red-600 to-orange-500 dark:from-red-400 dark:to-orange-300 tracking-tight leading-tight"
                                     style="font-size: clamp(1.5rem, 10cqi, 3rem);"
-                                >
+                                 data-i18n="projects.pokedex.title">
                                     Pokédex Gen I
                                 </h3>
                                 <p
                                     class="font-medium text-slate-700 dark:text-slate-200"
                                     style="font-size: clamp(0.875rem, 4cqi, 1.25rem);"
-                                >
+                                 data-i18n="projects.pokedex.subtitle">
                                     Primera Generación
                                 </p>
                             </div>
@@ -704,7 +632,7 @@ import BlockPreview from "../assets/images/block-preview.png";
                                     <div class="relative overflow-hidden group">
                                         <img
                                             src={PokedexPreview.src}
-                                            alt="Pokédex Preview"
+                                            alt="Pokédex Preview" data-i18n-alt="projects.pokedex.preview"
                                             class="w-full h-full object-cover"
                                         />
                                     </div>
@@ -718,7 +646,7 @@ import BlockPreview from "../assets/images/block-preview.png";
                                 <p
                                     class="text-slate-600 dark:text-slate-300 leading-relaxed hidden sm:block"
                                     style="font-size: clamp(0.8rem, 3.5cqi, 1.125rem);"
-                                >
+                                 data-i18n="projects.pokedex.description">
                                     Pokédex interactiva de la primera generación
                                     de Pokémon. Permite explorar los 151 Pokémon
                                     originales con sus estadísticas, tipos y
@@ -732,8 +660,7 @@ import BlockPreview from "../assets/images/block-preview.png";
                                 >
                                     <span
                                         class="text-xs font-bold text-transparent bg-clip-text bg-gradient-to-r from-slate-600 to-slate-400 dark:from-slate-200 dark:to-slate-400 uppercase tracking-widest"
-                                        >Herramientas utilizadas</span
-                                    >
+                                         data-i18n="projects.tools">Herramientas utilizadas</span>
                                     <div
                                         class="flex items-center justify-center gap-3 flex-wrap"
                                     >
@@ -787,7 +714,7 @@ import BlockPreview from "../assets/images/block-preview.png";
                                             <path d="M2 12h20" stroke-width="2" stroke-linecap="round"></path>
                                             <circle cx="12" cy="12" r="3" stroke-width="2" fill="currentColor"></circle>
                                         </svg>
-                                        <span>Visitar Sitio Web</span>
+                                        <span data-i18n="projects.website">Visitar Sitio Web</span>
                                     </a>
                                 </div>
                             </div>
@@ -820,7 +747,7 @@ import BlockPreview from "../assets/images/block-preview.png";
                                 <p
                                     class="font-medium text-slate-700 dark:text-slate-200"
                                     style="font-size: clamp(0.875rem, 4cqi, 1.25rem);"
-                                >
+                                 data-i18n="projects.passcraft.subtitle">
                                     Generador de Contraseñas
                                 </p>
                             </div>
@@ -870,7 +797,7 @@ import BlockPreview from "../assets/images/block-preview.png";
                                     <div class="relative overflow-hidden group">
                                         <img
                                             src={PasscraftPreview.src}
-                                            alt="PASSCRAFT Preview"
+                                            alt="PASSCRAFT Preview" data-i18n-alt="projects.passcraft.preview"
                                             class="w-full h-full object-cover"
                                         />
                                     </div>
@@ -884,7 +811,7 @@ import BlockPreview from "../assets/images/block-preview.png";
                                 <p
                                     class="text-slate-600 dark:text-slate-300 leading-relaxed hidden sm:block"
                                     style="font-size: clamp(0.8rem, 3.5cqi, 1.125rem);"
-                                >
+                                 data-i18n="projects.passcraft.description">
                                     Generador de contraseñas seguras con
                                     opciones personalizables. Permite crear
                                     contraseñas robustas ajustando longitud,
@@ -898,8 +825,7 @@ import BlockPreview from "../assets/images/block-preview.png";
                                 >
                                     <span
                                         class="text-xs font-bold text-transparent bg-clip-text bg-gradient-to-r from-slate-600 to-slate-400 dark:from-slate-200 dark:to-slate-400 uppercase tracking-widest"
-                                        >Herramientas utilizadas</span
-                                    >
+                                         data-i18n="projects.tools">Herramientas utilizadas</span>
                                     <div
                                         class="flex items-center justify-center gap-3 flex-wrap"
                                     >
@@ -957,7 +883,7 @@ import BlockPreview from "../assets/images/block-preview.png";
                                             <rect x="18" y="18" width="3" height="3" stroke-linecap="round" stroke-linejoin="round"></rect>
                                             <rect x="14" y="18" width="3" height="3" stroke-linecap="round" stroke-linejoin="round"></rect>
                                         </svg>
-                                        <span>Visitar Sitio Web</span>
+                                        <span data-i18n="projects.website">Visitar Sitio Web</span>
                                     </a>
                                 </div>
                             </div>
@@ -985,7 +911,7 @@ import BlockPreview from "../assets/images/block-preview.png";
                                     </div>
                                     <span class="text-[10px] text-slate-500 dark:text-slate-300 font-mono truncate">block-five-kappa.vercel.app</span>
                                 </div>
-                                <img src={BlockPreview.src} alt="BLOCK: organiza tus tareas con un calendario y tableros compartidos" width={BlockPreview.width} height={BlockPreview.height} class="w-full h-auto" loading="lazy" />
+                                <img src={BlockPreview.src} alt="BLOCK: organiza tus tareas con un calendario y tableros compartidos" data-i18n-alt="projects.block.preview" width={BlockPreview.width} height={BlockPreview.height} class="w-full h-auto" loading="lazy" />
                             </div>
                             <div class="text-center space-y-[3cqi] max-w-lg shrink-0">
                                 <p class="text-slate-600 dark:text-slate-300 leading-relaxed" style="font-size: clamp(0.8rem, 3.5cqi, 1.125rem);" data-i18n="projects.block.description">Organiza tus tareas en un calendario, sigue tu progreso y colabora en tableros compartidos con comentarios, archivos y mensajería privada.</p>
@@ -1039,7 +965,7 @@ import BlockPreview from "../assets/images/block-preview.png";
                                 <p
                                     class="font-medium text-slate-700 dark:text-slate-200"
                                     style="font-size: clamp(0.875rem, 4cqi, 1.25rem);"
-                                >
+                                 data-i18n="projects.verdeahorro.subtitle">
                                     Piensa en tus ahorros y como gestionar tus objetivos
                                 </p>
                             </div>
@@ -1082,7 +1008,7 @@ import BlockPreview from "../assets/images/block-preview.png";
                                     <div class="relative overflow-hidden group">
                                         <img
                                             src={VerdeAhorroPreview.src}
-                                            alt="VerdeAhorro Preview"
+                                            alt="VerdeAhorro Preview" data-i18n-alt="projects.verdeahorro.preview"
                                             class="w-full h-full object-cover"
                                         />
                                     </div>
@@ -1096,7 +1022,7 @@ import BlockPreview from "../assets/images/block-preview.png";
                                 <p
                                     class="text-slate-600 dark:text-slate-300 leading-relaxed hidden sm:block"
                                     style="font-size: clamp(0.8rem, 3.5cqi, 1.125rem);"
-                                >
+                                 data-i18n="projects.verdeahorro.description">
                                     Aplicación web para fomentar el ahorro y poder llegar a un objetivo sabiendo lo que gastas.Obtén consejos para ahorrar dinero y lograr tus objetivos de manera eficiente.
                                 </p>
 
@@ -1105,8 +1031,7 @@ import BlockPreview from "../assets/images/block-preview.png";
                                 >
                                     <span
                                         class="text-xs font-bold text-transparent bg-clip-text bg-gradient-to-r from-slate-600 to-slate-400 dark:from-slate-200 dark:to-slate-400 uppercase tracking-widest"
-                                        >Herramientas utilizadas</span
-                                    >
+                                         data-i18n="projects.tools">Herramientas utilizadas</span>
                                     <div
                                         class="flex items-center justify-center gap-3 flex-wrap"
                                     >
@@ -1174,7 +1099,7 @@ import BlockPreview from "../assets/images/block-preview.png";
                                             <rect x="18" y="18" width="3" height="3" stroke-linecap="round" stroke-linejoin="round"></rect>
                                             <rect x="14" y="18" width="3" height="3" stroke-linecap="round" stroke-linejoin="round"></rect>
                                         </svg>
-                                        <span>Visitar Sitio Web</span>
+                                        <span data-i18n="projects.website">Visitar Sitio Web</span>
                                     </a>
                                 </div>
                             </div>
@@ -1552,7 +1477,7 @@ import BlockPreview from "../assets/images/block-preview.png";
                         // Prevent dragging if clicking traffic lights
                         if (
                             e.target instanceof Element &&
-                            e.target.closest(".group\\/lights")
+                            e.target.closest(".group\\/lights, button, a")
                         )
                             return;
 
@@ -1677,53 +1602,6 @@ import BlockPreview from "../assets/images/block-preview.png";
                     win.style.top = `${newTop}px`;
                 }
 
-                // App Drag Implementation
-                let isDraggingApp = false;
-                let currentApp = null;
-                let appStartX, appStartY, appInitialLeft, appInitialTop;
-
-                window.initDragApp = function (e, element) {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    isDraggingApp = true;
-                    currentApp = element;
-                    appStartX = e.clientX;
-                    appStartY = e.clientY;
-
-                    appInitialLeft = element.offsetLeft;
-                    appInitialTop = element.offsetTop;
-
-                    // Disable transition during drag
-                    element.style.transition = "none";
-                };
-
-                function dragApp(e) {
-                    if (!isDraggingApp || !currentApp) return;
-
-                    const dx = e.clientX - appStartX;
-                    const dy = e.clientY - appStartY;
-
-                    let newLeft = appInitialLeft + dx;
-                    let newTop = appInitialTop + dy;
-
-                    // Constrain to desktop area
-                    const parent = currentApp.parentElement;
-                    const parentWidth = parent.clientWidth;
-                    const parentHeight = parent.clientHeight;
-                    const appWidth = currentApp.offsetWidth;
-                    const appHeight = currentApp.offsetHeight;
-
-                    if (newLeft < 0) newLeft = 0;
-                    if (newTop < 0) newTop = 0;
-                    if (newLeft + appWidth > parentWidth)
-                        newLeft = parentWidth - appWidth;
-                    if (newTop + appHeight > parentHeight)
-                        newTop = parentHeight - appHeight;
-
-                    currentApp.style.left = `${newLeft}px`;
-                    currentApp.style.top = `${newTop}px`;
-                }
-
                 // Global Mouse Events
                 document.addEventListener("mousemove", (e) => {
                     if (isDragging) {
@@ -1755,8 +1633,6 @@ import BlockPreview from "../assets/images/block-preview.png";
                         win.style.top = `${newTop}px`;
                     } else if (isResizing) {
                         resize(e);
-                    } else if (isDraggingApp) {
-                        dragApp(e);
                     }
                 });
 
@@ -1768,13 +1644,6 @@ import BlockPreview from "../assets/images/block-preview.png";
                     if (isResizing) {
                         isResizing = false;
                         setInteracting(false);
-                    }
-                    if (isDraggingApp) {
-                        isDraggingApp = false;
-                        if (currentApp) {
-                            currentApp.style.transition = ""; // Restore transition
-                            currentApp = null;
-                        }
                     }
                 });
             </script>
@@ -1804,7 +1673,7 @@ import BlockPreview from "../assets/images/block-preview.png";
             >
                 <img
                     src={AppLogo.src}
-                    alt="App Logo"
+                    alt="App Logo" data-i18n-alt="projects.mymenu.logo"
                     class="w-full h-full object-cover"
                 />
             </div>
@@ -1870,7 +1739,92 @@ import BlockPreview from "../assets/images/block-preview.png";
     </div>
 </div>
 
+<script>
+    import { initProjectApps } from "../scripts/project-apps.js";
+    initProjectApps();
+</script>
+
 <style>
+    .project-desktop {
+        container-type: inline-size;
+    }
+    .project-apps-scroll {
+        overflow-x: auto;
+        padding: 1.25rem clamp(0.5rem, 3cqi, 1.5rem);
+        scrollbar-width: thin;
+        scrollbar-color: #94a3b8 transparent;
+    }
+    .project-apps {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(2.75rem, 1fr));
+        gap: clamp(0.25rem, 1.5cqi, 1rem);
+        width: 100%;
+        min-width: 15rem;
+        max-width: 42rem;
+        margin-inline: auto;
+    }
+    .project-app {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.625rem;
+        min-width: 0;
+        min-height: 2.75rem;
+        padding: 0.625rem 0.125rem;
+        user-select: none;
+        touch-action: pan-y;
+        transition: background-color 180ms, color 180ms, box-shadow 180ms;
+    }
+    .project-app:focus-visible {
+        outline: 2px solid #3b82f6;
+        outline-offset: -2px;
+    }
+    .project-app.is-dragging {
+        z-index: 10;
+        background-color: rgb(59 130 246 / 0.12);
+        box-shadow: inset 0 0 0 2px rgb(59 130 246 / 0.45);
+    }
+    .project-app-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: clamp(2rem, 12cqi, 3.5rem);
+        aspect-ratio: 1;
+        border-radius: clamp(0.625rem, 3cqi, 1rem);
+        overflow: hidden;
+    }
+    .project-app-icon svg {
+        width: 70%;
+        height: 70%;
+    }
+    .project-app-currency {
+        font-size: clamp(1.25rem, 6cqi, 1.875rem);
+    }
+    .project-app-name {
+        width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 0.875rem;
+        line-height: 1.25rem;
+    }
+    @container (max-width: 32rem) {
+        .finder-sidebar {
+            display: none;
+        }
+    }
+    #dock-container {
+        max-width: calc(100% - 1rem);
+        gap: clamp(0.375rem, 2vw, 1rem);
+        padding-inline: clamp(0.5rem, 2vw, 1rem);
+    }
+    #dock-container > :is(div, button) {
+        flex: 0 1 2.5rem;
+        min-width: 1.75rem;
+        height: auto;
+        aspect-ratio: 1;
+    }
     .no-scrollbar::-webkit-scrollbar {
         display: none;
     }

@@ -1,8 +1,8 @@
 export function initTheme() {
     const theme = (() => {
-        if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
-            return localStorage.getItem('theme');
-        }
+        try {
+            if (localStorage.getItem('theme')) return localStorage.getItem('theme');
+        } catch { /* Storage may be disabled by the browser. */ }
         return 'light';
     })();
 
@@ -12,7 +12,7 @@ export function initTheme() {
         document.documentElement.classList.add('dark');
     }
 
-    window.localStorage.setItem('theme', theme);
+    try { localStorage.setItem('theme', theme); } catch { /* Keep the current theme. */ }
 }
 
 export function toggleTheme() {
@@ -20,5 +20,5 @@ export function toggleTheme() {
     element.classList.toggle("dark");
 
     const isDark = element.classList.contains("dark");
-    localStorage.setItem("theme", isDark ? "dark" : "light");
+    try { localStorage.setItem("theme", isDark ? "dark" : "light"); } catch { /* Keep the current theme. */ }
 }

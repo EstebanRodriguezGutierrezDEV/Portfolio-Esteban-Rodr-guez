@@ -1,10 +1,75 @@
 export const translations = {
     es: {
+        "contact.example.name": "Ej.: Ana García",
+        "contact.example.email": "Ej.: ana@ejemplo.com",
+        "contact.example.subject": "Ej.: Propuesta de colaboración",
+        "contact.example.message": "Hola, Esteban. Estoy buscando un desarrollador para crear una web para mi negocio. Me gustaría contarte la idea y conocer tu disponibilidad.",
+        "projects.apps.label": "Aplicaciones de proyectos",
+        "projects.apps.home": "Ver aplicaciones",
+        "projects.apps.moved": "{app} está en la posición {position} de {total}.",
+        "profile.language": "Switch to English",
+        "profile.theme": "Cambiar tema",
+        "profile.photo": "Foto de Esteban Rodríguez",
+        "profile.email": "Enviar correo electrónico",
+        "profile.cv": "Currículum vitae",
+        "projects.new": "NUEVO",
+        "projects.repository": "Ver repositorio",
+        "projects.website": "Visitar sitio web",
+        "projects.close": "Cerrar ventana",
+        "projects.minimize": "Minimizar ventana",
+        "projects.maximize": "Maximizar o restaurar ventana",
+        "projects.mymenu.subtitle": "Cocina Saludable, Vida Feliz",
+        "projects.mymenu.description": "Es una aplicación web que consiste en hacerte una lista de la compra, automática según las recetas que tenemos en la web y a su vez organizarte una alimentación diaria.",
+        "projects.mymenu.preview": "Vista previa de MyMenu",
+        "projects.mymenu.logo": "Logo de MyMenu",
+        "projects.pokedex.title": "Pokédex Gen I",
+        "projects.pokedex.subtitle": "Primera Generación",
+        "projects.pokedex.description": "Pokédex interactiva de la primera generación de Pokémon. Permite explorar los 151 Pokémon originales con sus estadísticas, tipos y evoluciones. Desarrollada con tecnologías web vanilla para un rendimiento óptimo y una experiencia fluida.",
+        "projects.pokedex.preview": "Vista previa de la Pokédex",
+        "projects.passcraft.subtitle": "Generador de Contraseñas",
+        "projects.passcraft.description": "Generador de contraseñas seguras con opciones personalizables. Permite crear contraseñas robustas ajustando longitud, caracteres especiales, números y más. Desarrollada con tecnologías web modernas para una experiencia rápida y accesible.",
+        "projects.passcraft.preview": "Vista previa de PASSCRAFT",
+        "projects.verdeahorro.subtitle": "Piensa en tus ahorros y cómo gestionar tus objetivos",
+        "projects.verdeahorro.description": "Aplicación web para fomentar el ahorro y poder llegar a un objetivo sabiendo lo que gastas. Obtén consejos para ahorrar dinero y lograr tus objetivos de manera eficiente.",
+        "projects.verdeahorro.preview": "Vista previa de VerdeAhorro",
+        "projects.block.preview": "BLOCK: organiza tus tareas con un calendario y tableros compartidos",
+        "certifications.animations.title": "Curso de Animaciones en CSS",
+        "certifications.astro.title": "Curso de Astro",
+        "certifications.cssGrid.title": "Curso de CSS Grid",
+        "certifications.css.title": "Curso de CSS",
+        "certifications.gsap.title": "Curso de GSAP",
+        "certifications.html.title": "Curso de HTML",
+        "certifications.bigData.title": "Título Big Data",
+        "certifications.official": "Formación oficial",
+        "certifications.cybersecurity.title": "Título Ciber Seguridad",
+        "certifications.tailwind.title": "Curso de Tailwind CSS",
+        "certifications.typescript.title": "Utilities TypeScript",
+        "certifications.opencode.title": "Curso Open Code",
+        "certifications.webAI.title": "Curso Desarrollo web con IA",
+        "certifications.githubActions.title": "Curso de GitHub Actions",
+        "certifications.docker.title": "Curso Docker y DevOps",
+        "certifications.aiFundamentals.title": "Fundamentos de IA",
+        "certifications.aiFundamentals.issuer": "Garantía Juvenil · Cámara de Comercio",
+        "certifications.backend.tooltip": "Backend con Python y FastAPI — MoureDev",
+        "certifications.pildoras.tooltip": "Python 3.14 · 250 horas — Píldoras Informáticas",
+        "certifications.mouredev.logo": "Logo de MoureDev",
+        "certifications.pildoras.logo": "Logo de Píldoras Informáticas",
+        "certifications.previous": "Certificaciones anteriores",
+        "certifications.next": "Certificaciones siguientes",
+        "metadata.title": "Esteban Rodríguez - Portfolio Desarrollador Web Full Stack",
+        "metadata.description": "Portfolio de Esteban Rodríguez, Desarrollador Web Junior y Multiplataforma. Especialista en Java, Astro, React, Tailwind y automatización con IA. Descubre mis proyectos y experiencia.",
+        "metadata.jobTitle": "Desarrollador Web Junior & Full Stack",
+        "metadata.keywords": "Portfolio, Desarrollador Web, Full Stack, Frontend, Backend, Java, Python, Wordpress, MongoDB, Node.js, HTML, CSS, JavaScript, TypeScript, Git, GitHub, Linux, PHP, Figma, Astro, React, Tailwind, España, Toledo, Junior Developer",
+        "contact.validation.required": "Completa este campo.",
+        "contact.validation.email": "Introduce un correo electrónico válido.",
+        "contact.validation.short": "Escribe al menos {min} caracteres.",
+        "contact.validation.long": "Escribe como máximo {max} caracteres.",
+        "contact.validation.pattern": "Escribe un texto que no contenga solo espacios.",
         "profile.role": "Desarrollador",
         "profile.role.highlight": "Full Stack",
         "profile.location": "Madrid, España",
         "profile.showOptions": "Mostrar Opciones",
-        "profile.options.translate": "Translate",
+        "profile.options.translate": "English",
         "profile.options.contact": "Contactar",
         "profile.options.instagram": "Instagram",
         "profile.options.github": "GitHub",
@@ -18,6 +83,16 @@ export const translations = {
         "skills.database": "Bases de Datos",
         "skills.tools": "Herramientas",
         "skills.mobile": "Móvil",
+        "contact.title": "Contacto",
+        "contact.compose": "Nuevo mensaje",
+        "contact.to": "Para",
+        "contact.description": "¿Tienes un proyecto en mente o quieres que trabajemos juntos? Escríbeme y cuéntame tu idea.",
+        "contact.help": "Todos los campos son obligatorios. Tu correo me permitirá responder a tu mensaje.",
+        "contact.name": "Nombre",
+        "contact.email": "Tu correo electrónico",
+        "contact.subject": "Asunto",
+        "contact.message": "Mensaje",
+        "contact.send": "Enviar mensaje",
         "experience.title": "Experiencia",
         "experience.job1.title": "Desarrollador Web Junior",
         "experience.job1.company": "Freelance",
@@ -34,7 +109,7 @@ export const translations = {
         "projects.sidebar.projects": "Proyectos",
         "projects.sidebar.desktop": "Escritorio",
         "projects.sidebar.documents": "Documentos",
-        "projects.statusbar": "1 ítem seleccionado, 2.5 GB disponibles",
+        "projects.statusbar": "Bienvenido a mis proyectos",
         "projects.wip": "Estamos trabajando en ello",
         "projects.tools": "Herramientas utilizadas",
         "projects.block.subtitle": "Tu block de tareas",
@@ -63,11 +138,76 @@ export const translations = {
         "experience.job3.description": "Desarrollo de aplicaciones internas corporativas en una multinacional líder en tecnología industrial, utilizando C# y ASP.NET Core (.NET 8) bajo arquitectura por capas (Controller–Service–Repository) con SQL Server y Entity Framework. Implementé un sistema de reportes de revisión de instalaciones integrado de forma bidireccional con un calendario de eventos, y reforcé la seguridad de la aplicación auditando y blindando múltiples endpoints frente a accesos no autorizados. Además, desarrollé desde cero un chatbot de IA generativa Text-to-SQL 100% local con Ollama, configurando yo mismo el servidor Ubuntu y garantizando que los datos nunca salen de la red interna, junto a un panel de aprendizaje con visión por computador para analizar diagramas y búsqueda semántica mediante embeddings vectoriales.",
     },
     en: {
+        "contact.example.name": "E.g. Anna Smith",
+        "contact.example.email": "E.g. anna@example.com",
+        "contact.example.subject": "E.g. Collaboration proposal",
+        "contact.example.message": "Hi, Esteban. I'm looking for a developer to build a website for my business. I'd love to tell you about the idea and find out about your availability.",
+        "projects.apps.label": "Project applications",
+        "projects.apps.home": "View applications",
+        "projects.apps.moved": "{app} is in position {position} of {total}.",
+        "profile.language": "Cambiar a español",
+        "profile.theme": "Toggle color theme",
+        "profile.photo": "Photo of Esteban Rodríguez",
+        "profile.email": "Send an email",
+        "profile.cv": "Resume / CV",
+        "projects.new": "NEW",
+        "projects.repository": "View repository",
+        "projects.website": "Visit website",
+        "projects.close": "Close window",
+        "projects.minimize": "Minimize window",
+        "projects.maximize": "Maximize or restore window",
+        "projects.mymenu.subtitle": "Healthy cooking, happy living",
+        "projects.mymenu.description": "A web application that automatically creates your shopping list from the available recipes and helps you plan your daily meals.",
+        "projects.mymenu.preview": "MyMenu preview",
+        "projects.mymenu.logo": "MyMenu logo",
+        "projects.pokedex.title": "Gen I Pokédex",
+        "projects.pokedex.subtitle": "First generation",
+        "projects.pokedex.description": "An interactive Pokédex for the first generation of Pokémon. Explore all 151 original Pokémon, including their stats, types, and evolutions. Built with vanilla web technologies for fast performance and a smooth experience.",
+        "projects.pokedex.preview": "Pokédex preview",
+        "projects.passcraft.subtitle": "Password generator",
+        "projects.passcraft.description": "A secure password generator with customizable options. Create strong passwords by adjusting their length, special characters, numbers, and more. Built with modern web technologies for a fast, accessible experience.",
+        "projects.passcraft.preview": "PASSCRAFT preview",
+        "projects.verdeahorro.subtitle": "Plan your savings and reach your goals",
+        "projects.verdeahorro.description": "A web application to help you save toward your goals by understanding your spending. Get tips to save money and reach your goals efficiently.",
+        "projects.verdeahorro.preview": "VerdeAhorro preview",
+        "projects.block.preview": "BLOCK: organize your tasks with a calendar and shared boards",
+        "certifications.animations.title": "CSS animations course",
+        "certifications.astro.title": "Astro course",
+        "certifications.cssGrid.title": "CSS Grid course",
+        "certifications.css.title": "CSS course",
+        "certifications.gsap.title": "GSAP course",
+        "certifications.html.title": "HTML course",
+        "certifications.bigData.title": "Big Data qualification",
+        "certifications.official": "Official qualification",
+        "certifications.cybersecurity.title": "Cybersecurity qualification",
+        "certifications.tailwind.title": "Tailwind CSS course",
+        "certifications.typescript.title": "TypeScript utility types",
+        "certifications.opencode.title": "OpenCode course",
+        "certifications.webAI.title": "Web development with AI course",
+        "certifications.githubActions.title": "GitHub Actions course",
+        "certifications.docker.title": "Docker and DevOps course",
+        "certifications.aiFundamentals.title": "AI fundamentals",
+        "certifications.aiFundamentals.issuer": "Youth Guarantee · Chamber of Commerce",
+        "certifications.backend.tooltip": "Backend with Python and FastAPI — MoureDev",
+        "certifications.pildoras.tooltip": "Python 3.14 · 250 hours — Píldoras Informáticas",
+        "certifications.mouredev.logo": "MoureDev logo",
+        "certifications.pildoras.logo": "Píldoras Informáticas logo",
+        "certifications.previous": "Previous certifications",
+        "certifications.next": "Next certifications",
+        "metadata.title": "Esteban Rodríguez - Full Stack Web Developer Portfolio",
+        "metadata.description": "Portfolio of Esteban Rodríguez, Junior Web and Cross-Platform Developer. Specializing in Java, Astro, React, Tailwind, and AI automation. Explore my projects and experience.",
+        "metadata.jobTitle": "Junior Web & Full Stack Developer",
+        "metadata.keywords": "Portfolio, Web Developer, Full Stack, Frontend, Backend, Java, Python, WordPress, MongoDB, Node.js, HTML, CSS, JavaScript, TypeScript, Git, GitHub, Linux, PHP, Figma, Astro, React, Tailwind, Spain, Toledo, Junior Developer",
+        "contact.validation.required": "Please fill out this field.",
+        "contact.validation.email": "Please enter a valid email address.",
+        "contact.validation.short": "Please enter at least {min} characters.",
+        "contact.validation.long": "Please enter no more than {max} characters.",
+        "contact.validation.pattern": "Please enter text that is not just whitespace.",
         "profile.role": "Developer",
         "profile.role.highlight": "Full Stack",
         "profile.location": "Madrid, Spain",
         "profile.showOptions": "Show Options",
-        "profile.options.translate": "Traducir",
+        "profile.options.translate": "Español",
         "profile.options.contact": "Contact",
         "profile.options.instagram": "Instagram",
         "profile.options.github": "GitHub",
@@ -81,6 +221,16 @@ export const translations = {
         "skills.database": "Databases",
         "skills.tools": "Tools",
         "skills.mobile": "Mobile",
+        "contact.title": "Contact",
+        "contact.compose": "New message",
+        "contact.to": "To",
+        "contact.description": "Have a project in mind or want to work together? Send me a message and tell me about your idea.",
+        "contact.help": "All fields are required. Your email will allow me to reply to your message.",
+        "contact.name": "Name",
+        "contact.email": "Your email address",
+        "contact.subject": "Subject",
+        "contact.message": "Message",
+        "contact.send": "Send message",
         "experience.title": "Experience",
         "experience.job1.title": "Junior Web Developer",
         "experience.job1.company": "Freelance",
@@ -97,7 +247,7 @@ export const translations = {
         "projects.sidebar.projects": "Projects",
         "projects.sidebar.desktop": "Desktop",
         "projects.sidebar.documents": "Documents",
-        "projects.statusbar": "1 item selected, 2.5 GB available",
+        "projects.statusbar": "Welcome to my projects",
         "projects.wip": "We are working on it",
         "projects.tools": "Tools used",
         "projects.block.subtitle": "Your task planner",
@@ -128,15 +278,15 @@ export const translations = {
 };
 
 export function initLanguage() {
-    const lang = (() => {
-        if (typeof localStorage !== "undefined" && localStorage.getItem("lang")) {
-            return localStorage.getItem("lang");
-        }
-        const userLang = navigator.language || navigator.userLanguage;
-        return userLang.startsWith("es") ? "es" : "en";
-    })();
-
-    setLanguage(lang);
+    let savedLanguage;
+    try {
+        savedLanguage = localStorage.getItem("lang");
+    } catch {
+        // Language switching also works when the browser blocks storage.
+    }
+    const browserLanguage = navigator.languages?.[0] || navigator.language || "es";
+    const preferredLanguage = browserLanguage.toLowerCase().startsWith("es") ? "es" : "en";
+    setLanguage(Object.hasOwn(translations, savedLanguage) ? savedLanguage : preferredLanguage);
 }
 
 export function toggleLanguage() {
@@ -145,19 +295,40 @@ export function toggleLanguage() {
     setLanguage(newLang);
 }
 
-function setLanguage(lang) {
-    document.documentElement.lang = lang;
-    localStorage.setItem("lang", lang);
+export function setLanguage(lang) {
+    if (!Object.hasOwn(translations, lang)) return;
 
-    const elements = document.querySelectorAll("[data-i18n]");
-    elements.forEach((element) => {
+    document.documentElement.lang = lang;
+    try {
+        localStorage.setItem("lang", lang);
+    } catch {
+
+    }
+
+    const dictionary = translations[lang];
+    document.querySelectorAll("[data-i18n]").forEach((element) => {
         const key = element.getAttribute("data-i18n");
-        if (translations[lang][key]) {
-            if (element.tagName === 'INPUT' && element.type === 'placeholder') {
-                element.placeholder = translations[lang][key];
-            } else {
-                element.innerHTML = translations[lang][key];
-            }
-        }
+        if (Object.hasOwn(dictionary, key)) element.textContent = dictionary[key];
     });
+
+    document.querySelectorAll("[data-i18n-html]").forEach((element) => {
+        const key = element.getAttribute("data-i18n-html");
+        if (Object.hasOwn(dictionary, key)) element.innerHTML = dictionary[key];
+    });
+
+    for (const attribute of ["title", "alt", "aria-label", "placeholder", "content"]) {
+        document.querySelectorAll(`[data-i18n-${attribute}]`).forEach((element) => {
+            const key = element.getAttribute(`data-i18n-${attribute}`);
+            if (Object.hasOwn(dictionary, key)) element.setAttribute(attribute, dictionary[key]);
+        });
+    }
+
+    document.querySelectorAll("[data-i18n-schema]").forEach((element) => {
+        const schema = JSON.parse(element.textContent);
+        schema.jobTitle = dictionary["metadata.jobTitle"];
+        schema.description = dictionary["metadata.description"];
+        element.textContent = JSON.stringify(schema);
+    });
+
+    document.dispatchEvent(new CustomEvent("portfolio:language-change", { detail: { language: lang } }));
 }

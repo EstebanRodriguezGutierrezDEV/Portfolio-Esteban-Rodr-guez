@@ -41,25 +41,26 @@ const jsonLD = {
 <link rel="icon" type="image/png" href="/icono.png" />
 <meta name="generator" content={Astro.generator} />
 
-<title>{title}</title>
-<meta name="title" content={title} />
-<meta name="description" content={description} />
+<title data-i18n="metadata.title">{title}</title>
+<meta name="title" content={title} data-i18n-content="metadata.title" />
+<meta name="description" content={description} data-i18n-content="metadata.description" />
 <meta name="author" content="Esteban Rodríguez Gutiérrez" />
 <meta
     name="keywords"
+    data-i18n-content="metadata.keywords"
     content="Portfolio, Desarrollador Web, Full Stack, Frontend, Backend, Java, Python, Wordpress, MongoDB, Node.js, HTML, CSS, JavaScript, TypeScript, Git, GitHub, Linux, PHP, Figma, Astro, React, Tailwind, España, Toledo, Junior Developer"
 />
 
 <meta property="og:type" content="website" />
 <meta property="og:url" content={siteUrl} />
-<meta property="og:title" content={title} />
-<meta property="og:description" content={description} />
+<meta property="og:title" content={title} data-i18n-content="metadata.title" />
+<meta property="og:description" content={description} data-i18n-content="metadata.description" />
 <meta property="og:image" content={imageUrl} />
 
 <meta property="twitter:card" content="summary_large_image" />
 <meta property="twitter:url" content={siteUrl} />
-<meta property="twitter:title" content={title} />
-<meta property="twitter:description" content={description} />
+<meta property="twitter:title" content={title} data-i18n-content="metadata.title" />
+<meta property="twitter:description" content={description} data-i18n-content="metadata.description" />
 <meta property="twitter:image" content={imageUrl} />
 
-<script type="application/ld+json" set:html={JSON.stringify(jsonLD)} />
+<script type="application/ld+json" data-i18n-schema set:html={JSON.stringify(jsonLD)} />

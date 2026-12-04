@@ -9,6 +9,13 @@ Este portafolio está construido con tecnologías modernas para asegurar rendimi
 *   **Tailwind CSS**: Utilidades de estilo para un diseño responsive y moderno.
 *   **JavaScript**: Lógica interactiva y animaciones.
 
+## Formulario de contacto
+
+La sección de contacto al final del portfolio envía nombre, correo electrónico,
+asunto y mensaje a `estebanrodriguezgutierrez.dev@gmail.com` mediante
+[FormSubmit](https://formsubmit.co/). El asunto introducido se utiliza como asunto
+del correo recibido y el campo `email` permite responder al remitente.
+
 ## 📄 Licencia y Derechos de Uso
 
 Este proyecto y su código fuente son propiedad intelectual de **Esteban Rodríguez Gutiérrez**.
